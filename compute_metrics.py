@@ -12,3 +12,11 @@ def _detect_node_ip(packets: list[dict]) -> str:
         ip_counts[pkt["dst"]] += 1
     return ip_counts.most_common(1)[0][0]
 
+def _initial_ttl(ttl: int) -> int:
+    # Uses remaining ttl to estimate the original
+    if ttl <= 64:
+        return 64
+    if ttl <= 128:
+        return 128
+    return 255
+
