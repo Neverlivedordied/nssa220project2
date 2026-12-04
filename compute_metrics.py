@@ -62,4 +62,17 @@ def compute(packets: list[dict], node: int | None = None) -> list[dict]:
                 request_bytes_received += pkt["frame_len"]
                 request_data_received += pkt["data_len"]
                 pending_received_requests[key_req] = pkt
-                
+
+        elif icmp_type == 0:
+            if dst == node_ip:
+                replies_received += 1
+                req = pending_sent_requests.pop(key_rep, None)
+                if req is not None:
+                    rtts_sec.append(pkt["time"] - req["time"])
+                    hop_counts.append((_initial_ttl(pkt["ttl"]) - pkt["ttl"]) + 1)
+            elif src == node_ip:
+                    replies_sent += 1
+                    req = pending_received_requests.pop(key_rep, None)
+                    if req is not None:
+                        reply_delays_sec.append(pkt["time"] - req["time"])
+                        
