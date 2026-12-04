@@ -121,3 +121,21 @@ def write_csv(rows: list[dict], output_filename: str = "project_2_output.csv") -
         for row in rows:
             f.write(f"{row['Node']},{row['Category']},{row['Metric']},{row['Value']}\n")
     return output_filename
+
+if __name__ == "__main__":
+    import argparse
+    from filter_packets import filter
+    from packet_parser import parse
+
+    parser = argparse.ArgumentParser(
+        description="Compute ICMP metrics from a Wireshark capture."
+    )
+    parser.add_argument("input_file")
+    parser.add_argument("--node", type=int, default=1)
+    args = parser.parse_args()
+
+    filtered_file = filter(args.input_file)
+    parsed_packets = parse(filtered_file)
+    results = compute(parsed_packets, node=args.node)
+    for row in results:
+        print(f"{row['Node']},{row['Category']},{row['Metric']},{row['Value']}")
