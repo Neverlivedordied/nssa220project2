@@ -114,3 +114,10 @@ def compute(packets: list[dict], node: int | None = None) -> list[dict]:
     ]
 
 
+def write_csv(rows: list[dict], output_filename: str = "project_2_output.csv") -> str:
+    # Creates the csv with all relevant information
+    with open(output_filename, "w", encoding="utf-8") as f:
+        f.write("Node,Category,Metric,Value\n")
+        for row in rows:
+            f.write(f"{row['Node']},{row['Category']},{row['Metric']},{row['Value']}\n")
+    return output_filename
