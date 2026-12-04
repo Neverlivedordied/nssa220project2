@@ -87,4 +87,18 @@ def compute(packets: list[dict], node: int | None = None) -> list[dict]:
     )
     avg_hop_count = round(sum(hop_counts) / len(hop_counts), 2) if hop_counts else 0.0
 
-    
+    metrics = [
+        ("Size", "Requests Sent", requests_sent),
+        ("Size", "Requests Received", requests_received),
+        ("Size", "Replies Sent", replies_sent),
+        ("Size", "Replies Received", replies_received),
+        ("Size", "Request Bytes Sent", request_bytes_sent),
+        ("Size", "Request Bytes Received", request_bytes_received),
+        ("Size", "Request Data Sent", request_data_sent),
+        ("Size", "Request Data Received", request_data_received),
+        ("Time", "Average RTT (ms)", avg_rtt_ms),
+        ("Time", "Request Throughput (kB/sec)", throughput_kbps),
+        ("Time", "Request Goodput (kB/sec)", goodput_kbps),
+        ("Time", "Average Reply Delay (us)", avg_reply_delay_us),
+        ("Distance", "Average Request Hop Count", avg_hop_count),
+    ]
