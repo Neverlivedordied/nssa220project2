@@ -20,3 +20,28 @@ def _initial_ttl(ttl: int) -> int:
         return 128
     return 255
 
+def compute(packets: list[dict], node: int | None = None) -> list[dict]:
+    """Computes metrics for a single node
+    Takes a list of packet dictionaries and a single node
+    Returns a list of dictionaries with metrics filled in
+    """
+    node_ip = _detect_node_ip(packets)
+
+    requests_sent = 0
+    requests_received = 0
+    replies_sent = 0
+    replies_received = 0
+
+    request_bytes_sent = 0
+    request_bytes_received = 0
+    request_data_sent = 0
+    request_data_received = 0
+
+    pending_sent_requests = {}
+    pending_received_requests = {}
+
+    rtts_sec = []
+    reply_delays_sec = []
+    hop_counts = []
+
+    
