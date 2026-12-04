@@ -75,4 +75,16 @@ def compute(packets: list[dict], node: int | None = None) -> list[dict]:
                     req = pending_received_requests.pop(key_rep, None)
                     if req is not None:
                         reply_delays_sec.append(pkt["time"] - req["time"])
-                        
+
+    total_rtt_sec = sum(rtts_sec)
+    avg_rtt_ms = round((total_rtt_sec / len(rtts_sec)) * 1000, 2) if rtts_sec else 0.0
+    throughput_kbps = round((request_bytes_sent / 1000) / total_rtt_sec, 1) if total_rtt_sec else 0.0
+    goodput_kbps = round((request_data_sent / 1000) / total_rtt_sec, 1) if total_rtt_sec else 0.0
+    avg_reply_delay_us = (
+        round((sum(reply_delays_sec) / len(reply_delays_sec)) * 1000000, 2)
+        if reply_delays_sec
+        else 0.0
+    )
+    avg_hop_count = round(sum(hop_counts) / len(hop_counts), 2) if hop_counts else 0.0
+
+    
