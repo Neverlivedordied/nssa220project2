@@ -44,4 +44,22 @@ def compute(packets: list[dict], node: int | None = None) -> list[dict]:
     reply_delays_sec = []
     hop_counts = []
 
-    
+    for pkt in packets:
+        icmp_type = pkt["icmp_type"]
+        src = pkt["src"]
+        dst = pkt["dst"]
+        key_req = (src, dst, pkt["icmp_id"], pkt["seq"])
+        key_rep = (dst, src, pkt["icmp_id"], pkt["seq"])
+
+        if icmp_type == 8:
+            if src == node_ip:
+                requests_sent += 1
+                request_bytes_sent += pkt["frame_len"]
+                request_data_sent += pkt["data_len"]
+                pending_sent_requests[key_req] = pkt
+            elif dst == node_ip:
+                requests_received += 1
+                request_bytes_received += pkt["frame_len"]
+                request_data_received += pkt["data_len"]
+                pending_received_requests[key_req] = pkt
+                
