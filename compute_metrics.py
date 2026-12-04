@@ -102,3 +102,15 @@ def compute(packets: list[dict], node: int | None = None) -> list[dict]:
         ("Time", "Average Reply Delay (us)", avg_reply_delay_us),
         ("Distance", "Average Request Hop Count", avg_hop_count),
     ]
+
+    return [
+        {
+            "Node": node,
+            "Category": category,
+            "Metric": metric,
+            "Value": value,
+        }
+        for category, metric, value in metrics
+    ]
+
+
